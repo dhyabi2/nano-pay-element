@@ -1,0 +1,62 @@
+{
+  "name": "nano-pay-element",
+  "version": "0.1.0",
+  "description": "<nano-pay> web component (Lit): asks for a payment in Nano (XNO) with a nano: link and QR code, and watches a node for the confirmed payment. Works in any framework or none.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./nano-pay.bundle.js": "./dist/nano-pay.bundle.js"
+  },
+  "customElements": "custom-elements.json",
+  "files": [
+    "dist",
+    "custom-elements.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/nano-pay.js",
+    "./dist/nano-pay.bundle.js"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && esbuild src/index.ts --bundle --format=esm --minify --target=es2020 --outfile=dist/nano-pay.bundle.js && cem analyze --litelement --globs 'src/nano-pay.ts'",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "nano",
+    "xno",
+    "payments",
+    "web-components",
+    "lit",
+    "custom-element",
+    "qr-code",
+    "checkout"
+  ],
+  "author": "dhyabi2",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dhyabi2/nano-pay-element.git"
+  },
+  "homepage": "https://github.com/dhyabi2/nano-pay-element#readme",
+  "dependencies": {
+    "@noble/hashes": "^2.0.1",
+    "lit": "^3.2.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.11.0",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "~5.9",
+    "vitest": "^3.2.7"
+  }
+}

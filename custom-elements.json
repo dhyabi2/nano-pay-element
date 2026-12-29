@@ -1,0 +1,302 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/nano-pay.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "`<nano-pay>` asks for a payment in Nano (XNO). It shows:\n- the amount;\n- the account, with its checksum verified;\n- a `nano:` link that opens a wallet with the account and the exact amount\n  filled in;\n- the link's QR code.\n\nWith a `node-url` it watches for the payment and fires `nano-paid` once the\nsend is confirmed. The money goes straight from the customer's wallet to\n`account`; the element holds no key and moves nothing.",
+          "name": "NanoPay",
+          "cssParts": [
+            {
+              "description": "The QR code.",
+              "name": "qr"
+            },
+            {
+              "description": "The amount line.",
+              "name": "amount"
+            },
+            {
+              "description": "The account.",
+              "name": "account"
+            },
+            {
+              "description": "Each button.",
+              "name": "button"
+            },
+            {
+              "description": "The status line.",
+              "name": "status"
+            },
+            {
+              "description": "The error shown for a bad account or amount.",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "account",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The Nano account to pay (`nano_…`, or the legacy `xrb_…`).",
+              "attribute": "account"
+            },
+            {
+              "kind": "field",
+              "name": "amount",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The price in XNO, as a decimal string such as `\"0.25\"`.",
+              "attribute": "amount"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Shown by the wallet as who is asking.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Shown by the wallet as what the payment is for.",
+              "attribute": "message"
+            },
+            {
+              "kind": "field",
+              "name": "nodeUrl",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "RPC URL of a Nano node to watch for the payment. It is called from the\nbrowser, so it must allow CORS. Without it, nothing is watched.",
+              "attribute": "node-url"
+            },
+            {
+              "kind": "field",
+              "name": "pollSeconds",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "Seconds between checks while watching.",
+              "attribute": "poll-seconds"
+            },
+            {
+              "kind": "field",
+              "name": "status",
+              "type": {
+                "text": "NanoPayStatus"
+              },
+              "default": "'idle'",
+              "description": "Where the payment stands."
+            },
+            {
+              "kind": "field",
+              "name": "raw",
+              "type": {
+                "text": "bigint | null"
+              },
+              "default": "null",
+              "description": "The exact amount asked, in raw: the price, plus a reference while the payment is watched."
+            },
+            {
+              "kind": "field",
+              "name": "copied",
+              "type": {
+                "text": "string | null"
+              },
+              "privacy": "private",
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "timer",
+              "type": {
+                "text": "ReturnType<typeof setTimeout> | undefined"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "run",
+              "type": {
+                "text": "number"
+              },
+              "privacy": "private",
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "payTo",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The account in its `nano_` form, or null when it is not a valid Nano account.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "link",
+              "type": {
+                "text": "string | null"
+              },
+              "description": "The `nano:` payment link, or null while the account or amount is invalid.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "problem",
+              "type": {
+                "text": "string | null"
+              },
+              "privacy": "private",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "statusLine",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "copy",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "Promise<void>"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "text",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "stop",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "restart",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "nano-paid",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "description": "`detail` is the confirmed payment: `{ hash, from, raw, at }`."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "account",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The Nano account to pay (`nano_…`, or the legacy `xrb_…`).",
+              "fieldName": "account"
+            },
+            {
+              "name": "amount",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The price in XNO, as a decimal string such as `\"0.25\"`.",
+              "fieldName": "amount"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Shown by the wallet as who is asking.",
+              "fieldName": "label"
+            },
+            {
+              "name": "message",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "Shown by the wallet as what the payment is for.",
+              "fieldName": "message"
+            },
+            {
+              "name": "node-url",
+              "type": {
+                "text": "string | undefined"
+              },
+              "description": "RPC URL of a Nano node to watch for the payment. It is called from the\nbrowser, so it must allow CORS. Without it, nothing is watched.",
+              "fieldName": "nodeUrl"
+            },
+            {
+              "name": "poll-seconds",
+              "type": {
+                "text": "number"
+              },
+              "default": "5",
+              "description": "Seconds between checks while watching.",
+              "fieldName": "pollSeconds"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "nano-pay",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "NanoPay",
+          "declaration": {
+            "name": "NanoPay",
+            "module": "src/nano-pay.ts"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "nano-pay",
+          "declaration": {
+            "name": "NanoPay",
+            "module": "src/nano-pay.ts"
+          }
+        }
+      ]
+    }
+  ]
+}
