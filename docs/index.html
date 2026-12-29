@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>&lt;nano-pay&gt; demo</title>
+  <script type="module" src="https://cdn.jsdelivr.net/gh/dhyabi2/nano-pay-element@v0.1.0/dist/nano-pay.bundle.js"></script>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    code, pre { font: 14px ui-monospace, monospace; }
+    pre { background: #f4f4f4; padding: 1rem; overflow-x: auto; }
+    label { display: block; margin: .5rem 0; }
+    input { font: inherit; width: 100%; box-sizing: border-box; padding: .3rem; }
+  </style>
+</head>
+<body>
+  <h1><code>&lt;nano-pay&gt;</code></h1>
+  <p>A web component that asks for a payment in Nano (XNO): the amount, a <code>nano:</code> wallet link and its QR code.
+    Give it a node URL and it fires <code>nano-paid</code> once the send is confirmed.
+    <a href="https://github.com/dhyabi2/nano-pay-element">Source and docs</a>.</p>
+
+  <nano-pay id="demo" account="nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3" amount="0.25" label="Demo shop" message="Order 1042"></nano-pay>
+
+  <label>Amount (XNO) <input id="amount" value="0.25" inputmode="decimal"></label>
+  <label>Account <input id="account" value="nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"></label>
+  <p>This demo does not watch for payments (no <code>node-url</code>), so nothing you send here is checked.</p>
+
+  <pre>&lt;script type="module" src="https://cdn.jsdelivr.net/gh/dhyabi2/nano-pay-element@v0.1.0/dist/nano-pay.bundle.js"&gt;&lt;/script&gt;
+
+&lt;nano-pay account="nano_…" amount="0.25" label="My Shop" node-url="/api/nano-node"&gt;&lt;/nano-pay&gt;</pre>
+
+  <script>
+    const el = document.getElementById('demo');
+    document.getElementById('amount').addEventListener('input', (e) => { el.amount = e.target.value; });
+    document.getElementById('account').addEventListener('input', (e) => { el.account = e.target.value.trim(); });
+  </script>
+</body>
+</html>
